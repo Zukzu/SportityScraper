@@ -1,0 +1,18 @@
+[Unit]
+Description=SportityScraper – Sportity Langzeitarchiv
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/SportityScraper
+EnvironmentFile=-/opt/SportityScraper/secrets.env
+ExecStart=/usr/bin/python3 /opt/SportityScraper/sportityscraper.py --config /opt/SportityScraper/config.toml
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=90
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
