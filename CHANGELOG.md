@@ -1,6 +1,7 @@
 # Changelog / Änderungen
 
 ## 0.1.2
+- Licensed under GNU GPL version 3 only (GPL-3.0-only) / Veröffentlichung unter der GNU GPL Version 3.
 - Repository-ready source layout; separate `config.example.toml` and ignored local config, secrets and database files.
 - Deutsch/English documentation; installation, safe fast-forward update and non-destructive service removal scripts.
 - User-service template preferring `/opt/SportityScraper`; optional mount check.

@@ -1,6 +1,6 @@
 # SportityScraper 0.1.2
 
-[Deutsch / German documentation](README.de.md) | [Changelog](CHANGELOG.md)
+[Deutsch / German documentation](README.de.md) | [Changelog](CHANGELOG.md) | [GPL-3.0 license](LICENSE)
 
 A small, read-only archiver for publicly available Sportity web boards. It periodically checks channels, saves original documents and their folder hierarchy, preserves file versions, and can send notifications when new files are archived. It does not emulate the Android app or access private boards.
 
@@ -154,7 +154,7 @@ Only source, example configuration, documentation, scripts and tests belong in G
 git init -b main
 git config user.name "YOUR NAME"
 git config user.email "YOUR EMAIL OR NOREPLY ADDRESS"
-git add .gitignore .gitattributes README.md README.de.md CHANGELOG.md \
+git add .gitignore .gitattributes README.md README.de.md CHANGELOG.md LICENSE \
   config.example.toml sportityscraper.py install.sh update.sh uninstall.sh systemd tests
 git status
 git diff --cached --stat
@@ -162,7 +162,7 @@ git commit -m "Initial SportityScraper 0.1.2"
 git tag v0.1.2
 ```
 
-Replace the example identity before committing. Local Git works without an online account. To host remotely, create your own account at https://github.com/signup and an empty repository named SportityScraper. Start with **private** visibility until publication and licensing are decided; do not initialize it with another README, license or gitignore when pushing an existing local repository. Authenticate with GitHub CLI, SSH, or a supported secure credential mechanism; never put tokens in a URL or commit. After you have the actual remote URL:
+Replace the example identity before committing. Local Git works without an online account. To host remotely, create your own account at https://github.com/signup and an empty repository named SportityScraper. Start with **private** visibility until you are ready to publish; do not initialize it with another README, license or gitignore when pushing an existing local repository. Authenticate with GitHub CLI, SSH, or a supported secure credential mechanism; never put tokens in a URL or commit. After you have the actual remote URL:
 
 ```bash
 git remote add origin https://github.com/YOUR-USERNAME/SportityScraper.git
@@ -174,7 +174,9 @@ Official guide: https://docs.github.com/en/migrations/importing-source-code/usin
 
 For future installations, clone the actual repository into an empty installation directory. For updates, run `./update.sh` in the installed Git checkout. It requires a clean working tree and configured upstream, fetches the candidate, runs isolated offline Python tests and validates the existing config before stopping an active service, then applies a fast-forward-only update and starts it again. It refuses to overwrite a locally modified checkout or let a candidate track the main private settings files. The archive and installed unit remain unchanged. Review service-template changes and re-run the installer with the correct mount option when necessary. If a failure occurs after applying the update, check the printed previous commit and logs; no destructive automatic rollback is attempted.
 
-The remote account, visibility and software license have not been selected. No open-source license is granted or implied by this preparation; decide on a license before public distribution.
+## License
+
+SportityScraper is licensed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only). See the [complete license text](LICENSE).
 
 ## Optional notifications
 

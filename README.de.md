@@ -1,6 +1,6 @@
 # SportityScraper 0.1.2 – Deutsche Dokumentation
 
-[English documentation](README.md) | [Änderungsverlauf / Changelog](CHANGELOG.md)
+[English documentation](README.md) | [Änderungsverlauf / Changelog](CHANGELOG.md) | [GPL-3.0-Lizenz](LICENSE)
 
 Ein kleines, lesendes Langzeitarchiv für öffentlich erreichbare Sportity-Webkanäle. Es fragt Kanäle regelmäßig ab, speichert Originaldokumente in ihrer Ordnerhierarchie, erhält Dateiversionen und kann bei neuen Dateien Benachrichtigungen verschicken. Es ist kein nachgebauter Android-Client und öffnet keine privaten Kanäle.
 
@@ -161,7 +161,7 @@ In Git gehören nur Quelltext, Beispielkonfiguration, Dokumentation, Skripte und
 git init -b main
 git config user.name "DEIN NAME"
 git config user.email "DEINE E-MAIL ODER NOREPLY-ADRESSE"
-git add .gitignore .gitattributes README.md README.de.md CHANGELOG.md \
+git add .gitignore .gitattributes README.md README.de.md CHANGELOG.md LICENSE \
   config.example.toml sportityscraper.py install.sh update.sh uninstall.sh systemd tests
 git status
 git diff --cached --stat
@@ -169,7 +169,7 @@ git commit -m "Initial SportityScraper 0.1.2"
 git tag v0.1.2
 ```
 
-Die Beispiel-Identität vor dem Commit durch die eigenen Daten ersetzen. Lokales Git benötigt kein Online-Konto. Für GitHub ein eigenes Konto auf https://github.com/signup erstellen und ein leeres Repository namens SportityScraper anlegen. Bis die Veröffentlichung und Lizenz geklärt sind, empfiehlt sich **Private**. Beim Import eines lokalen Repositorys kein zusätzliches README, keine Lizenz und keine weitere Gitignore erzeugen. Zur Anmeldung GitHub CLI, SSH oder ein unterstütztes sicheres Verfahren verwenden; niemals Zugangstokens in URLs oder Commits schreiben. Nach Erhalt der tatsächlichen Repository-URL:
+Die Beispiel-Identität vor dem Commit durch die eigenen Daten ersetzen. Lokales Git benötigt kein Online-Konto. Für GitHub ein eigenes Konto auf https://github.com/signup erstellen und ein leeres Repository namens SportityScraper anlegen. Bis das Repository veröffentlichungsbereit ist, empfiehlt sich **Private**. Beim Import eines lokalen Repositorys kein zusätzliches README, keine Lizenz und keine weitere Gitignore erzeugen. Zur Anmeldung GitHub CLI, SSH oder ein unterstütztes sicheres Verfahren verwenden; niemals Zugangstokens in URLs oder Commits schreiben. Nach Erhalt der tatsächlichen Repository-URL:
 
 ```bash
 git remote add origin https://github.com/DEIN-BENUTZERNAME/SportityScraper.git
@@ -181,7 +181,9 @@ Offizielle Anleitung: https://docs.github.com/en/migrations/importing-source-cod
 
 Neuinstallationen sind später durch Klonen des echten Repositorys in das leere Programmverzeichnis möglich. Für Updates `./update.sh` in der installierten Git-Arbeitskopie ausführen. Voraussetzung sind eine unveränderte, saubere Arbeitskopie und ein eingerichteter Upstream. Das Skript ruft den neuen Stand ab, führt isoliert die Python-Tests und eine Validierung der bestehenden Konfiguration durch, stoppt bei Erfolg einen aktiven Dienst, übernimmt nur einen Fast-Forward und startet den Dienst erneut. Es verweigert Updates bei lokalen Änderungen oder einer Kandidatenversion, die die wichtigsten privaten Konfigurationsdateien verfolgt. Archiv und installierte systemd-Unit bleiben unverändert. Änderungen an der Dienstvorlage prüfen und ggf. mit korrektem Mount-Parameter neu installieren. Bei einem Fehler nach dem Update den ausgegebenen vorherigen Commit und das Journal prüfen; kein destruktiver automatischer Rollback.
 
-Das Online-Konto, die Sichtbarkeit und Softwarelizenz sind noch nicht festgelegt. Durch diese Vorbereitung wird keine Open-Source-Lizenz gewährt; vor öffentlicher Verteilung bitte eine Lizenz auswählen.
+## Lizenz
+
+SportityScraper steht unter der GNU General Public License, ausschließlich Version 3 (SPDX: GPL-3.0-only). Siehe den [vollständigen Lizenztext](LICENSE).
 
 ## Optionale Benachrichtigungen
 
